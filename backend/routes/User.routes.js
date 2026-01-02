@@ -3,6 +3,11 @@ const router = express.Router()
 
 const { getAllUsers, getUserById, createUser } = require('../controllers/userController')
 
+const { auth } = require('../auth/authMiddleware')
+
+
+router.use(auth)
+
 router.route('/')
     .get(getAllUsers)
     .post(createUser)
